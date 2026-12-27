@@ -69,7 +69,7 @@ This MCP differs:
 
 ## Production validation
 
-Built and validated on the author's own `charliemorrison.lemonsqueezy.com` store (store ID 344362) and live Gumroad account:
+Built and validated on the author's own Lemon Squeezy store and live Gumroad account:
 
 - `health` → `{"lemonsqueezy": true, "gumroad": true}` against each provider's `/users/me`-equivalent.
 - `recent_orders` → returns the store's live Lemon Squeezy orders, normalized into the same schema as Gumroad orders.
