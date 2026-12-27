@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "indie-founder-mcp",
   "display_name": "Indie Founder Revenue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Aggregates Lemon Squeezy + Gumroad + Polar + Stripe revenue into one Claude-queryable view.",
   "long_description": "Indie Founder Revenue MCP gives Claude a single tool surface across Lemon Squeezy + Gumroad + Polar + Stripe. v0.2 ships all four adapters (LS + Gumroad live-validated against production; Polar + Stripe offline-validated). Free tools: summary_mrr, recent_orders, health. Paid tools (require a Lemon Squeezy license key): top_customers, refund_signal, export_csv_for_tax (NBU-rate-anchored, for Ukrainian FOP 3rd-group filing). Paid tier: $19/mo or $190/yr at https://charliemorrison.lemonsqueezy.com.",
   "author": {
@@ -23,8 +23,9 @@
     "entry_point": "src/indie_founder_mcp/server.py",
     "mcp_config": {
       "command": "python3",
-      "args": ["${__dirname}/src/indie_founder_mcp/server.py"],
+      "args": ["-m", "indie_founder_mcp"],
       "env": {
+        "PYTHONPATH": "${__dirname}/src",
         "LS_API_TOKEN": "${user_config.ls_api_token}",
         "LS_STORE_ID": "${user_config.ls_store_id}",
         "GUMROAD_ACCESS_TOKEN": "${user_config.gumroad_access_token}",

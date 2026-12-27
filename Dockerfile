@@ -12,4 +12,7 @@ COPY src ./src
 
 RUN pip install --no-cache-dir .
 
+RUN useradd --create-home app
+USER app
+
 ENTRYPOINT ["indie-founder-mcp"]

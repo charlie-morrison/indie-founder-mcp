@@ -10,3 +10,11 @@ dist
 *.egg-info
 .env
 .env.local
+# internal notes and maintainer-only files never go into a release bundle
+LOG.md
+LOG-archive.md
+PLAN.md
+distribution
+scripts/smoke_*
+server.json
+.github

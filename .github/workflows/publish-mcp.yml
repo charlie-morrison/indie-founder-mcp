@@ -3,7 +3,12 @@ name: Publish to MCP Registry
 on:
   push:
     tags: ["v*"] # Triggers on version tags like v1.0.0
-  workflow_dispatch: {} # Allow manual re-publish of the current server.json
+  workflow_dispatch: # Re-publish the current server.json, or retire old registry versions
+    inputs:
+      retire:
+        description: "Space-separated versions to mark as deleted in the registry (skips publishing)"
+        required: false
+        default: ""
 
 jobs:
   publish:
@@ -25,4 +30,17 @@ jobs:
         run: ./mcp-publisher login github-oidc
 
       - name: Publish server to MCP Registry
+        if: ${{ !inputs.retire }}
         run: ./mcp-publisher publish
+
+      - name: Retire old versions
+        if: ${{ inputs.retire }}
+        env:
+          RETIRE: ${{ inputs.retire }}
+        run: |
+          name="$(jq -r .name server.json)"
+          latest="$(jq -r .version server.json)"
+          for v in $RETIRE; do
+            [ "$v" = "$latest" ] && { echo "refusing to retire the current version $v"; exit 1; }
+            ./mcp-publisher status --status deleted --message "Replaced by $latest" "$name" "$v"
+          done
